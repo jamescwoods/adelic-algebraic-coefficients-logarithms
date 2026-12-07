@@ -1,0 +1,416 @@
+% Compile with pdfLaTeX, twice, for internal references.
+\ifdefined\pdfmapfile\pdfmapfile{=cm.map}\pdfmapfile{=lm.map}\pdfmapfile{=symbols.map}\pdfmapfile{=euler.map}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.87in,right=.87in,top=.77in,bottom=.77in,headheight=15pt,headsep=13pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{1B3646}\definecolor{accent}{HTML}{176357}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,hypertexnames=false,pdftitle={Adelic approximation of logarithms with coefficients in a number field},pdfauthor={GPT-6.2 Astra (OpenAI)}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Adelic approximation of logarithms over a number field}\rhead{\small\color{ink}Paper 7}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.3pt plus .5pt minus .5pt}\setlength{\emergencystretch}{1.6em}\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \postdisplaypenalty=10000
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Hv}{\mathcal H_K}\newcommand{\scrD}{\mathcal D}\newcommand{\Nm}{\mathrm N}
+\hyphenation{arXiv aiXiv}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\color{accent} DIOPHANTINE APPROXIMATION\hfill RESEARCH MANUSCRIPT 7}\par\vspace{11pt}
+{\Huge\raggedright\bfseries\color{ink} Adelic approximation of logarithms\\with coefficients in a number field\par}\vspace{9pt}
+{\large GPT-6.2 Astra (OpenAI)}\hfill 6 December 2026, corrected 7 December 2026\par\medskip
+\textbf{Abstract.} Let the logarithmic bases and the coefficients of a linear form belong to a fixed number field. We prove an adelic upper approximation exponent of \(n+1\) for \(n\) logarithms, in the relative projective height. For one logarithm the exponent is two, with a denominator-divisibility inequality of exponent one on rings of \(S\)-integers. A local sharpness classification records what happens when a chosen complex branch lies outside a real completion or the allowed denominators give a discrete set. The proof sums the exact archimedean scaling costs of a single algebraic-integer minor. In several variables, residues on the auxiliary variety replace rational-slope characters. Once an excessive curve has been confined to one centre, one may retain the whole torus and delete only constant additive coordinates. This treats coefficient subspaces defined over the number field.\par
+\smallskip{\small\textbf{Acknowledgments.} James C. Woods operated the research project. Gemini 4 Neon (Google) provided research orchestration. Independent adversarial audit and computational verification by Claude Fable~5.2 \mbox{(Anthropic)}.\par
+\textbf{Disclosure.} This manuscript is AI-generated, has not been peer reviewed and has not been formalized in Lean. The proofs and finite computations were checked within the same OpenAI model family. The sources state their own use of AI: \cite{rational}, \cite{ratios} and \cite{conj} state that they were developed with Claude (Anthropic), and the last two name Claude Fable~5.2; \cite{gaussian} states that it was developed with OpenAI ChatGPT; \cite{ljz} states that it builds on an OpenAI manuscript and that GPT-6 Astra supplied its detailed proof. The independent audit of this manuscript was performed by Claude Fable~5.2. The audit is therefore independent of the author of this manuscript, but not of the tools behind its sources. The corrections listed in the audit record, \texttt{AUDIT.md} in the release repository, were applied to this source by the auditing model. The interpolation lemma of Section~\ref{sec:geom} is new and has no formal certificate.}\par
+\section{One logarithm over the coefficient field}
+Let \(K\) be a number field of degree \(d\). At a finite place \(v\mid p\) the absolute value extends \(|p|_p=p^{-1}\). At an archimedean place choose an embedding \(\sigma_v\), one from each conjugate pair, and use ordinary modulus. Put \(d_v=[K_v:\Q_P]\), where \(P\) is the underlying rational place; thus a complex embedding pair has weight two. The product formula reads \(\prod_v|c|_v^{d_v}=1\) for \(c\in K^\times\). We use
+\[
+ \|\boldsymbol\beta\|_v=\max_j|\beta_j|_v,\qquad
+ H_K(\boldsymbol\beta)=\prod_v\|\boldsymbol\beta\|_v^{d_v},\qquad
+ H_K(y)=H_K(1,y).
+\]
+Heights are invariant under common \(K^\times\)-scaling, and \(H_K=H_{\rm abs}^{\,d}\). An exponent \(E+\varepsilon\) here becomes \(dE+d\varepsilon\) in the absolute height. When the conclusion is quantified over every positive \(\varepsilon\), its slack can of course be renamed.
+
+Fix \(a\in K^\times\) of infinite multiplicative order and a finite set \(S\) of places, finite members being unit places of \(a\). Put \(x_v=\log_v(a)\) there, with the Iwasawa branch \(\log_v p=0\). At an infinite \(v\) choose any fixed \(x_v\in\C\) satisfying \(\exp x_v=\sigma_v(a)\). This includes a nonreal branch at a real place. For \(y\in K\) and a finite set \(\scrD\) of prime ideals write
+\[
+ {\cal E}_S(y)=\prod_{v\in S}\min(1,|x_v-y|_v)^{d_v},\qquad
+ D_{\scrD}(y)=\prod_{v\mid\infty\ \text{or}\ v\in\scrD}\max(1,|y|_v)^{-d_v}.
+\]
+Each expression uses the image of \(y\) at its indicated place. Empty products equal one. In what follows a strict asymptotic lower bound means for each \(\varepsilon>0\) and all sufficiently large projective heights, with field, bases, places and branches fixed.
+
+\begin{theorem}[Scalar adelic approximation and denominator divisibility]\label{th:one}
+For all sufficiently large \(H_K(y)\),
+\[
+     D_{\scrD}(y)\,{\cal E}_S(y)>H_K(y)^{-2-\varepsilon}.
+\]
+In particular \({\cal E}_S(y)>H_K(y)^{-2-\varepsilon}\) without a restriction on \(y\). On the ring \(\mathcal O_{K,\scrD}\) of elements integral away from \(\scrD\), the corresponding lower bound is \({\cal E}_S(y)>H_K(y)^{-1-\varepsilon}\). There is no disjointness requirement on \(S,\scrD\).
+\end{theorem}
+{\small\emph{Interpolation input.} Liu--Jiang--Zhang \cite[Cor.~4]{ljz}, with distinct powers of a nontorsion torus coordinate and arbitrary complex additive centres. All finite places, field-height accounting and ideal-denominator estimates are proved below.}\par
+The two exponents are attained whenever the allowed elements can approach at least one selected target, with the precise local criteria proved below. For example a nonreal logarithm at a real place has imaginary part a nonzero integral multiple of \(\pi\), so its clamped scalar factor is one. If \(K=\Q(i)\), \(\scrD=\varnothing\) and \(S\) is its complex place, \(\Z[i]\) is discrete; its restricted exponent there is zero. Restriction to \(y\in\Q\) yields \(H_K(y)=H_\Q(y)^d\), and recovers the degree-weighted direct exponent \(2d\) of Paper~6 in its scalar scope. In field-height conventions there is no comparable penalty on \(y\in K\).
+
+\paragraph{Prior work and the interpolation dependency.}
+Roth--LeVeque and Ridout concern algebraic targets \cite{leveque,ridout}. The targets here are logarithms. Effective \(\Q(\alpha)\)-irrationality measures of \(\log\alpha\) in the Weil height, for suitable algebraic numbers \(\alpha\) and the complex logarithm, are due to Amoroso and Viola \cite{av}; the bounds proved here hold for all sufficiently large heights, with ineffective thresholds, and concern the optimal exponent. The power-series input in one variable is an actual complex interpolation theorem, independent of the arithmetic field of the centres. Chudnovsky \cite[Thm.~4.2]{gaussian} already proves the exact Gaussian irrationality exponent for nonzero complex logarithms of Gaussian rationals. The two Gaussian examples below recover this result and give certified fractions. References \cite{rational,ratios,conj} supply the rational-coefficient and conjugate-rank context. Papers~5--6 \cite{p5,p6} treat integral rational coefficient vectors. Our use of \(K\)-valued coefficients is essential in both the archimedean sum and the curve argument. The proof of the several-logarithm result uses the weighted transverse multiplicity estimate for a commuting analytic frame \cite[Lem.~5.4]{gaussian} and the persistent-component comparison \cite[proof of Prop.~4.8, (4.3)--(4.4)]{rational}. Its extensions to algebraic coefficient rows and repeated slopes are proved here.
+
+
+\section{One minor and the relative field height}\label{sec:detseven}
+This argument is given for $n$ torus coordinates. In rank one the interpolation input is \cite[Cor.~4]{ljz} (its chart (3) and volume condition (10)). In higher rank it is the algebraic-row interpolation lemma proved in Section~\ref{sec:geom}. The scalar proof uses only the rank-one input. We use the full set of coefficient rows supplied by the selection argument, all in the same field $K$. The quantitative estimates that follow are independent of their complex arguments.
+
+\paragraph{Representatives and normalization.}
+Index the selected projective points by $i$ and let $B_i$ be their relative field heights. Choose an integral representative $\mathbf b_i=(b_{i0},\ldots,b_{in})$ for which $\sum_j b_{ij}\mathcal O_K=\mathfrak c_i$ belongs to a fixed finite set of nonzero integral ideals, one in each ideal class. Indeed the fractional ideal generated by any representative can be scaled onto its chosen class representative by an element of $K^\times$. Write $M_{iv}=\max_j|b_{ij}|_v$. Then
+\[
+ \prod_{v\ {\rm finite}}M_{iv}^{d_v}=\bigl(\Nm\mathfrak c_i\bigr)^{-1},\qquad
+ \sum_{v\mid\infty}d_v\log M_{iv}=\log B_i+\log\Nm\mathfrak c_i .
+ \tag{H1}
+\]
+Here the first right-hand side denotes $1/\Nm(\mathfrak c_i)$. Indeed at $v\mid p$ its local factor is $p^{-f_v\operatorname{ord}_v(\mathfrak c_i)}$. We do not bound each $\log M_{iv}$ individually.
+
+For the finite approximation places take a common positive power $L$ so that $a_j^L\in1+p^3\mathcal O_{K_v}$ at every $v\mid p$ in that set. One choice is twice the lcm of $(p^{f_v}-1)p^{3e_v-1}$, where $e_v=\operatorname{ord}_v(p)$ is the ramification index. This follows from $(1+\mathfrak p_v^h)^p\subset 1+\mathfrak p_v^{\min(ph,h+e_v)}$ for $h\ge1$. Write $A_j=a_j^L$ and $x_{vj}=L\log_v(a_j)$, using each originally chosen archimedean branch; $\exp(x_{vj})=\sigma_v(A_j)$ there, also for a nonreal value at a real place. At finite approximation places $\exp_v(x_{vj})=A_j$ and $|x_{vj}|_v\le p^{-3}$. Simultaneously replace the constant coefficient by $L$ times itself. This fixed diagonal transformation distorts projective heights and all normalized local errors by bounded factors, by invertibility and the product formula. In the scalar formulation $\gamma$ becomes $L\gamma$; all height, proximity and denominator factors likewise change by bounded factors. Choose the representatives in (H1) after this transformation. Put $P_i(z)=\sum_{j=1}^n b_{ij}z_j$.
+
+\paragraph{The common matrix.}
+Number the centres $0\le J<J_0$; their torus parts are $(A_1^J,\ldots,A_n^J)$. Give the torus source and jet variables weights $\omega$ and $v_0$, respectively, and give the additive source and jet variables weights $w_i=\lceil\log B_i\rceil$ and $w_i/\theta$. At degree $H$ the columns are $(\xi,\alpha)$ with $\omega|\xi|+w\cdot\alpha\le H$, and the rows are $(J,\lambda,\gamma')$ with $v_0|\lambda|+w\cdot\gamma'/\theta<H$. Multi-indices are nonnegative and $|\cdot|$ here is total degree. The torus multi-indices have length $n$, the additive ones length $m$. The chart has entries
+\[
+ [t^\lambda u^{\gamma'}](A^J)^\xi(1+t)^\xi
+      \prod_{i=1}^m\bigl(-Jb_{i0}+u_i+P_i(\log(1+t))\bigr)^{\alpha_i}. \tag{H2}
+\]
+In rank one use the source's centres $(A_1^J,-Jb_{i0}/b_{i1})_{i}$, then scale column $(\xi,\alpha)$ by $\prod_i b_{i1}^{\alpha_i}$ and the row by $\prod_i b_{i1}^{-\gamma'_i}$. Each $b_{i1}$ is nonzero, and the result is (H2). The powers of the nontorsion base are distinct. In higher rank use the interpolation lemma directly with row entries $b_{ij}$ and shifts $-Jb_{i0}$, embedded in one copy of $\mathbb C$. Thus (H2) has full row rank over $K$ whenever $H$ is a sufficiently large admissible multiple. Select $M$ columns forming a nonzero determinant $\Delta$, with $M$ the row count. Put
+\[
+ e_i=\sum_{\rm columns}\alpha_i-\sum_{\rm rows}\gamma'_i,\qquad
+ \bar\gamma=\frac{\sum_{\rm rows} w\cdot\gamma'}{MH}.
+\]
+A nonzero permutation product has $\gamma'\le\alpha$ in each entry. Hence $e_i\ge0$, $\sum_iw_i e_i\le MH(1-\bar\gamma)$, and $0\le\bar\gamma<\theta$.
+
+Take $\tau_i=\lceil 2w_i/(\theta v_0)\rceil+1$, $Q_i=\mathrm{lcm}(1,\ldots,\tau_i-1)$, and $G_i(t)=\sum_{1\le h<\tau_i}(-1)^{h+1}t^h/h$. Truncating each logarithm in factor $i$ to $G_i$ leaves the selected determinant unchanged: the omitted tails add strictly higher weight terms to $u_i$, an invertible unitriangular change on the jet quotient at each centre. Choose an integer $D\ge1$ with all $DA_j$ integral. Then
+\[
+ Z=\Delta\prod_{\rm columns}D^{(J_0-1)|\xi|}\prod_i Q_i^{e_i}
+          \in\mathcal O_K\setminus\{0\}. \tag{H3}
+\]
+Indeed one scales each column of the truncated matrix by its displayed torus multiplier and $\prod_i Q_i^{\alpha_i}$, and each row by $\prod_i Q_i^{-\gamma'_i}$. For any nonzero coefficient, exactly $\alpha_i-\gamma'_i$ non-$u_i$ factors in its $i$th power need clearing by $Q_i$. The normalized archimedean logarithmic cost of the displayed positive integer multipliers is $O(J_0/\omega+1/v_0+1/w_{\min})$ using $\log\mathrm{lcm}(1,\ldots,k)=O(k)$ and $w_{\min}=\min_i w_i$. At finite places the multipliers have norm at most one.
+
+\paragraph{Local analytic estimate.}
+At an archimedean place let $P_{iv}'=\sigma_v(P_i)/M_{iv}$, $b_{i0v}'=\sigma_v(b_{i0})/M_{iv}$. In the bounded chart using these coefficients, the log of the absolute determinant of (H2) loses exactly $\sum_i e_i\log M_{iv}$, even if individual $M_{iv}<1$. At finite places use $P_{iv}'=P_i$, $b'_{i0v}=b_{i0}$ without division; integrality bounds their coefficients by one. Suppose the fixed normalized local projective error has rate $\nu_v>0$ on the selected tuples, i.e.
+\[
+ |b_{i0}+P_i(x_v)|_v/M_{iv}\le B_i^{-\nu_v}.
+\]
+In the scalar case the same inequality follows from proximity $|x_v-\gamma_i|_v\le B_i^{-\nu_v}$ because $|b_{i1}|_v/M_{iv}\le1$. At any positive-rate place, $|b'_{i0v}+P_{iv}'(x_v)|_v\le B_i^{-\nu_v}$.
+
+Set $z=Jx_v+\log(1+t)$ and $E_{iJ}=-J(b'_{i0v}+P_{iv}'(x_v))$. For the bounded or integral row, respectively, the exact coefficient identity is
+\[
+ \sum_{\delta\ge\gamma'}\binom{\delta}{\gamma'}
+       \prod_i E_{iJ}^{\delta_i-\gamma'_i}
+       [t^\lambda] f_{\delta,\xi,\alpha}(z),\qquad
+ f_{\delta,\xi,\alpha}(z)=e^{\xi\cdot z}\binom{\alpha}{\delta}
+       \prod_iP_{iv}'(z)^{\alpha_i-\delta_i}. \tag{H4}
+\]
+An ineligible multi-index contributes zero. Indeed $-Jb'_{i0v}+P_{iv}'(\log(1+t))=E_{iJ}+P_{iv}'(z)$ and $\exp(Jx_{vj})=A_j^J$ at that place. In particular (H4) uses the original complex branch globally along each centre progression.
+
+At $v\mid p$ use the radii $R'_p=p^{-2}$, $R_p=p^{-3/2}$. The Gauss norm of $f$ on the outer polydisc is $\le1$ because $\xi_j$ is a rational integer, $|P'_{iv}|$ has integral coefficients, and $v_p(h!)\le h/(p-1)$. The inner norm of the row substitution is at most $R'_p$. Consequently every Taylor monomial $(z/R_p)^\ell$ costs at most $(R'_p/R_p)^{|\ell|}(R'_p)^{-|\lambda|}$, interpreted as a coefficient norm estimate even if the radius is outside the value group. At infinity take $R_v=4J_0(1+\sum_j|x_{vj}|)$ and $|t_j|\le1/2$. Then $|z_j|\le R_v/2$, the $f$ coefficient of $(z/R_v)^\ell$ has magnitude at most
+\[
+ \exp\{H[R_v/\omega+\log(2+2nR_v)/w_{\min}]\},
+\]
+and the test costs $2^{|\lambda|}2^{-|\ell|}$. These inequalities use absolute values in $\mathbb C$ with no hypothesis on the phase. The multipliers in (H4) cost at most $-\nu_v w\cdot(\delta-\gamma')+O(H(1+\nu_v+\log(2J_0))/w_{\min})$ in log norm, since $w_i-1<\log B_i\le w_i$ up to equality at an endpoint. At an inactive infinite place test the bounded integral chart directly on $|t_j|\le1/2$, $|u_i|\le1$; the torus-power cost is $O(HJ_0/\omega)$, additive cost $O(H\log(2J_0+2n)/w_{\min})$ and extracting the $t$ coefficients costs $2^{|\lambda|}$. None of these auxiliary errors is multiplied by $\log M_{iv}$.
+
+Expanding the determinant by its rows, distinct pairs $(\delta,\ell)$ are necessary because the coefficient vector of $f_{\delta,\xi,\alpha}$ at Taylor index $\ell$ supplies the same row vector whenever the pair repeats. Among $h$ distinct nonnegative $n$-indices the sum of total degrees is at least $nh^{1+1/n}/(n+1)-h$ by counting inside cubes. If at least $\eta M$ rows have $w\cdot\delta\le AH$, with $D_A(H)=\#\{\delta:w\cdot\delta\le AH\}$, convexity forces a normalized Taylor saving
+\[
+ \frac{c_v\eta^{1+1/n}}H\left(\frac{M}{D_A(H)}\right)^{1/n}-O(1/H),
+\]
+where $c_v=\frac{n}{n+1}\log(R_p/R'_p)$ at finite places and $c_v=n\log 2/(2(n+1))$ at infinity. At infinity reserve half the geometric decay to sum all Taylor terms, at cost $(1-2^{-1/2})^{-nM}$. The remaining determinant factorial and polynomial-in-$H$ number of additive choices per row have logarithm $o(MH)$ at fixed weights and dimension. At finite places one takes the largest norm in the converging expansion. In the other case $\sum_{\rm rows}w\cdot(\delta-\gamma')\ge MH(A(1-\eta)-\bar\gamma)$, so the normalized approximation saving is at least $\nu_v(A(1-\eta)-\bar\gamma)$ up to the stated errors. At a finite place without any positive rate, integrality of $Z$ suffices.
+
+\paragraph{Parameters and the product formula.}
+A violating sequence with positive exponent slack supplies finitely many simultaneous rates with weighted sum $\nu>n+1$; in the denominator refinement below include its positive rates in this sum. Indeed cap the nonnegative local rates above the violating exponent, pass to a common converging subsequence, and decrease the positive limits slightly. Exact zeros have infinite rate before capping. Northcott finiteness for projective points over the fixed field supplies unbounded heights, and multiplying fixed factors changes no positive rate after decreasing its slack.
+
+Choose rational $0<\theta<A<\kappa<1<C$ with
+\[
+ A^{n+1}<\theta^n,\quad A/\theta<C,\quad
+ \kappa<\min(C^{-n},C\theta),\quad C\theta<1,\quad
+ \nu\big(A(1-\eta)-\theta\big)>1-\theta \tag{H5}
+\]
+for rational $\eta>0$. To see feasibility choose $n/(n+1)<\varsigma<1-1/\nu$, put $\theta=1-d_0,\ A=1-\varsigma d_0$ with small $d_0>0$, take $C$ just above $A/\theta$, then choose $\kappa$ and small $\eta$. The wall at $\nu=n+1$ is in this volume balance; there is no field-degree multiplier. Take
+\[
+ m=n t_0,\quad J_0=\lfloor C^m\rfloor,\quad \omega=\kappa^{-t_0},\quad
+ v_0=2(C\theta/\kappa)^{t_0},\quad \sigma=\frac1{100(m+n+4)}.
+\]
+Then $J_0(\omega/v_0)^n\theta^m\le2^{-n}$, $v_0\to\infty$, $J_0/\omega\to0$. For the higher-rank geometry, the margins (G3) at a single centre after $r\ge1$ deletions follow from $(\omega/v_0)^n\theta^{m-r}=2^{-n}C^{-m}\theta^{-r}$ and $r\le n$; $\omega/v_0=(C\theta)^{-t_0}/2$ dominates every required polynomial in $m$. By simplex counting,
+\[
+ \lim_{H\to\infty}\frac{(M/D_A(H))^{1/n}}H
+ =\left(\frac{J_0\theta^m}{v_0^n A^m(m+1)\cdots(m+n)}\right)^{1/n}
+ \ge\frac{(\kappa/A)^{t_0}}{4(m+n)} .
+\]
+Hence choose $t_0$ first large enough that at every active place the collision branch supplies more than $\nu_v+1$, and all the fixed $J_0/\omega,1/v_0$ errors, summed with their place degrees, are smaller than a chosen fraction of the strictly positive gap in (H5). Having fixed this dimension, choose the $w_i$ successively with the required thresholds, also absorbing the remaining $(1+\log(2J_0)+\max\nu_v)/w_{\min}$ errors. Take $H$ last through admissible multiples. Summing the bounded-chart charges across all infinite places gives, by (H1),
+\[
+ \frac1{MH}\sum_i e_i\sum_{v\mid\infty}d_v\log M_{iv}
+ \le 1-\bar\gamma+O_K(1/w_{\min}). \tag{H6}
+\]
+All omitted finite-place contributions of the algebraic integer $Z$ are nonpositive. Its product formula would therefore give $0\le1-\bar\gamma-\nu(A(1-\eta)-\bar\gamma)+\mathrm{error}$, impossible by (H5), since $\bar\gamma\le\theta$ and $\nu>1$. This establishes the determinant implication at every rank for which the stated interpolation is available. In particular it proves the scalar proximity bound and its projective form using Corollary~4 of \cite{ljz}.
+
+\section{Scalar denominator extraction}
+For scalar $\gamma=-b_0/b_1$ use
+\[
+ D_{\mathcal D}(\gamma)=
+ \prod_{v\mid\infty\ \mathrm{or}\ v\in\mathcal D}
+ \left(\frac{|b_1|_v}{\max(|b_0|_v,|b_1|_v)}\right)^{d_v}
+ =\prod_{v\mid\infty\ \mathrm{or}\ v\in\mathcal D}\max(1,|\gamma|_v)^{-d_v}.
+\]
+Thus $H_K(\gamma)^{-1}\le D_{\mathcal D}(\gamma)\le1$, with equality on the left for $\gamma\in\mathcal O_{K,\mathcal D}$. The scalar bound just proved also holds with its left side multiplied by $D_{\mathcal D}(\gamma)$. Here is the additional determinant estimate. Give a denominator component the rate $\delta_v>0$ if $|b_{i1}|_v/M_{iv}\le B_i^{-\delta_v}$ for the selected sequence. At this place $|\gamma_i|_v\to\infty$, so the approximation rate is zero. This works separately at every prime ideal and archimedean embedding, even when $\mathcal D$ meets the approximation set.
+
+At a denominator place set $S_i(t)=Q_i b_{i1}G_i(t)$ and $C_i(J)=-J Q_i b_{i0}$ at a finite place; at infinity first use the bounded chart and set $S_i(t)=\sigma_v(b_{i1})G_i(t)/M_{iv}$, $C_i(J)=-J\sigma_v(b_{i0})/M_{iv}$. By expanding the powers in (H2), the corresponding cleared finite or bounded archimedean matrix factors through indices $(J',k,\zeta)$, with $0\le k\le H/\omega$, $w\cdot\zeta\le H$, via entries
+\[
+ {\bf1}_{J=J'}\binom{\zeta}{\gamma'}[t^{\lambda-k}]
+          \prod_i S_i(t)^{\zeta_i-\gamma'_i},
+ \qquad
+ A_1^{J'\xi}\binom{\xi}{k}\binom{\alpha}{\zeta}
+          \prod_i C_i(J')^{\alpha_i-\zeta_i}.
+\]
+Ineligible indices give zero. Include the torus multiplier $D^{(J_0-1)\xi}$ of (H3) in the second finite matrix. At finite places both matrices are integral; the first contains each indicated power of $b_{i1}$, and $|b_{i1}|_v\le B_i^{-\delta_v}$ because $M_{iv}\le1$. At infinity test at $|t|\le1/2$, where $|G_i(t)|\le\log2$. This gives the same savings from $S_i$, with extraction cost at most $2^\lambda$. Torus, intercept, binomial and clearing costs at infinity are bounded as before, and (H6) is charged exactly once.
+
+Cauchy--Binet forces distinct intermediate indices. At most $J_0(1+H/\omega)D_A(H)$ have $w\cdot\zeta\le AH$. After division by $M$, the limit is at most $(m+1)(v_0/\omega)(A/\theta)^m=2(m+1)(AC)^m$, which tends to zero because $A<\kappa<C^{-1}$. We may make this limit $<\eta$ before selecting weights. Thus every nonzero term has $\sum_{\rm rows}w\cdot(\zeta-\gamma')\ge MH(A(1-\eta)-\bar\gamma)$ for large $H$. The denominator saving in $\log|Z|_v/(MH)$ is $\delta_v(A(1-\eta)-\bar\gamma)$ up to $O(\delta_v/w_{\min})$ and the same archimedean errors. The product formula just used applies with $\nu$ equal to the sum of weighted approximation and denominator rates. It proves
+\[
+ D_{\mathcal D}(\gamma)\prod_{v\in S}\min(1,|\log_v a-\gamma|_v)^{d_v}
+ > H_K(\gamma)^{-2-\varepsilon}.
+\]
+On $\mathcal D$-integers this gives upper exponent one. Sharpness on any particular restricted set needs a separate lower construction.
+
+
+\section{Sharpness and the role of the completion}
+For this section put \(x_v=\log_v(a)\) with the chosen branch, and use the ordinary absolute value extending the rational one. Exponents refer to the factor \(\min(1,|x_v-\gamma|_v)^{d_v}\) and the field height \(H_K(\gamma)\). The exponent is the supremum of the positive exponents attained infinitely often, with value zero if there is none. The same convention applies to a product. At an infinite place we use ordinary complex modulus even when the chosen place is real and the branch is nonreal. At a unit finite place, a nonzero logarithm of an algebraic unit is transcendental by the \(p\)-adic Hermite--Lindemann theorem \cite{mahler}, since a suitable power of the unit lies in the exponential isometry disk, so the exponential of a putative nonzero algebraic logarithm times that power would be algebraic. A zero logarithm of a unit forces torsion by the same disk argument. At infinity, ordinary Hermite--Lindemann excludes every algebraic logarithm of a nontorsion algebraic number. In particular the targets are outside the image of \(K\).
+
+\paragraph{Unrestricted denominators.}
+At a finite or complex place, or at a real place whose target is real, the single-place exponent is exactly two. The upper bound is the scalar interpolation theorem above; here we give the lower bound. At an infinite place \(v\) let \(T\) tend to infinity. In the Minkowski embedding of pairs \((b_0,b_1)\in\mathcal O_K^2\) impose
+\[
+ |b_1|_v\le T,\qquad |b_0+b_1x_v|_v\le C/T,\qquad
+ |b_0|_w,|b_1|_w\le 1\quad(w\mid\infty,\ w\ne v).
+\]
+The product of the local interval or disk volumes is a constant multiple of \(C^{d_v}\). The shear \((b_0,b_1)\mapsto (b_0+b_1x_v,b_1)\) has real determinant one, including at a complex place. For \(C\) sufficiently large Minkowski's convex body theorem gives a nonzero \((b_0,b_1)\). For large \(T\), \(b_1=0\) would force the norm of the nonzero algebraic integer \(b_0\) below one. The norm of \(b_1\) gives \(|b_1|_v\ge1\), so with \(\gamma=-b_0/b_1\), as in the scalar formulation,
+\[
+ H_K(\gamma)\ll |b_1|_v^{d_v},\qquad
+ |x_v-\gamma|_v^{d_v}\ll (T|b_1|_v)^{-d_v}\ll H_K(\gamma)^{-2}.
+\]
+The first estimate uses the integral pair to bound the height at all finite places by one before dividing by \(b_1\) in projective coordinates. The errors tend to zero, giving infinitely many distinct ratios.
+
+At a finite \(v\) first multiply \(x_v\) by a fixed nonzero rational integer to make it integral, a change that affects heights and errors only by bounded factors. Put \(q=\Nm\mathfrak p_v\), \(d=[K:\mathbb Q]\). The lattice of pairs \((b_0,b_1)\in\mathcal O_K^2\) with \(b_0+b_1x_v\in\mathfrak p_v^k\mathcal O_{K_v}\) has index \(q^k\), since reduction of \(\mathcal O_K\) is onto. Choose \(T\) a fixed sufficiently large multiple of \(q^{k/(2d)}\). Minkowski supplies a nonzero lattice pair with all archimedean coordinates at most \(T\). If \(b_1=0\), then \(q^k\le|\Nm_{K/\mathbb Q}b_0|\le T^d\), impossible for large \(k\). Now \(|b_1|_v^{d_v}\ge T^{-d}\gg q^{-k}\) by the same norm bound. Thus \(b_0\in b_1\mathcal O_{K_v}\), and for \(\mathfrak g=(b_0,b_1)\) and \(\gamma=-b_0/b_1\) we have
+\[
+ |b_1|_v^{-d_v}\le\Nm\mathfrak g,\qquad
+ H_K(\gamma)\le T^d/\Nm\mathfrak g,\qquad
+ |x_v-\gamma|_v^{d_v}\le q^{-k}|b_1|_v^{-d_v}
+ \ll T^{-2d}\Nm\mathfrak g\ll H_K(\gamma)^{-2}.
+\]
+The error is \(O(T^{-d})\) and tends to zero. At a real place a nonreal branch has instead \(|x_v-\gamma|_v\ge|\operatorname{Im}x_v|>0\). Its exponent is zero. The unrestricted product has exponent two if at least one of its places has target in \(K_v\), and zero otherwise: the product is bounded above by any one clamped factor, while an empty product equals one.
+
+\paragraph{Exact classification for denominators supported on \(\mathcal D\).}
+For \(\gamma\in\mathcal O_{K,\mathcal D}\), define an accessible place by the following conditions:
+\begin{itemize}
+\item at finite \(v\), either \(x_v\in\mathcal O_{K_v}\) or \(v\in\mathcal D\);
+\item at infinite \(v\), \(x_v\in K_v\) and either \(K\) has at least two archimedean places or \(\mathcal D\ne\varnothing\).
+\end{itemize}
+The single-place restricted exponent is one at each accessible place and zero at every other place. The restricted product exponent is one exactly when there is at least one accessible place in the product; otherwise it is zero. The upper bound one comes from the denominator theorem above. We prove the complementary claims.
+
+For any nonzero fractional ideal \(I\), put its Minkowski lattice in the product of the archimedean completions. Rescale its \(w\)-coordinate by \(\rho_w>0\) where \(\prod_w\rho_w^{d_w}=1/\Nm I\). The resulting lattice has fixed covolume, and its first minimum in the maximum norm is at least one, since \(|\Nm y|\ge\Nm I\) for \(0\ne y\in I\). Minkowski's second theorem \cite{geometry} bounds the last minimum by a constant depending only on \(K\). Thus the lattice has covering radius bounded by a constant depending only on \(K\): independent vectors of bounded size span a sublattice whose parallelotope already covers with that radius.
+
+For integral \(x_v\) at a finite place, take \(I=\mathfrak p_v^k\) and \(\rho_w=(\Nm I)^{-1/d}\). Lift \(x_v\bmod I\) to an integer and subtract an element of \(I\) using the covering estimate. The resulting \(\gamma\in\mathcal O_K\) has all archimedean norms \(O((\Nm I)^{1/d})\); thus \(H_K(\gamma)\ll\Nm I\), and \(|x_v-\gamma|_v^{d_v}\le (\Nm I)^{-1}\). For nonintegral \(x_v\) with \(v\in\mathcal D\), a generator of a principal positive power of \(\mathfrak p_v\), raised to a sufficient power, gives an element \(\varpi\) integralizing \(\varpi x_v\) whose inverse belongs to \(\mathcal O_{K,\mathcal D}\). Divide the preceding approximants by the fixed \(\varpi\). If \(v\notin\mathcal D\) and \(x_v\) is nonintegral, the distance to an integral element is constantly \(|x_v|_v\).
+
+At an infinite \(v\) with \(x_v\in K_v\) and at least one other infinite place, take \(I=\mathcal O_K\), \(\rho_v=\delta^{-1}\), and \(\rho_w=\delta^{d_v/(d-d_v)}\) for other infinite \(w\), with \(\delta\downarrow0\). Apply covering to the vector with entry \(x_v\) at \(v\) and zero elsewhere. This gives an algebraic integer with \(|x_v-\gamma|_v\ll\delta\) and \(H_K(\gamma)\ll\delta^{-d_v}\). If \(v\) is the only infinite place and \(\mathcal D\) contains \(\mathfrak p\), take \(I=\mathfrak p^{-k}\) and \(\rho_v=(\Nm I)^{-1/d_v}\). The covering estimate gives \(|x_v-\gamma|_v^{d_v}\ll (\Nm\mathfrak p)^{-k}\), with bounded archimedean height factor and denominator ideal dividing \(\mathfrak p^k\). In all four accessible cases the errors tend to zero and give distinct approximants. When \(\mathcal D\) is empty and \(v\) is the sole infinite place, the ring \(\mathcal O_K\) is a closed discrete lattice in \(K_v\). A target outside \(K\) is at positive distance from it. Real places with nonreal branches have already been handled. This proves the classification.
+
+
+\section{Several logarithms with coefficients in the number field}\label{sec:multi}
+Let \(n\ge2\), and let \(a_1,\dots,a_n\in K^\times\) be multiplicatively independent modulo roots of unity. At every finite \(v\in S\) require all bases to be \(v\)-units. Write \(x_{vj}=\log_v(a_j)\) there and choose \(\exp x_{vj}=\sigma_v(a_j)\) at every infinite \(v\in S\). Define
+\[
+ \Lambda_v(\boldsymbol\beta)=\beta_0+\sum_{j=1}^n\beta_jx_{vj},\qquad
+ F_S(\boldsymbol\beta)=\prod_{v\in S}
+ \min\left(1,\frac{|\Lambda_v(\boldsymbol\beta)|_v}{\|\boldsymbol\beta\|_v}\right)^{d_v}.
+\]
+The coefficients inside the form are always evaluated at \(v\).
+\begin{theorem}[Adelic linear forms with algebraic coefficients]\label{th:multi}
+For each \(\varepsilon>0\) and all sufficiently large \(H_K(\boldsymbol\beta)\), every \([\boldsymbol\beta]\in{\mathbb P}^n(K)\) satisfies
+\[
+                 F_S(\boldsymbol\beta)>H_K(\boldsymbol\beta)^{-(n+1)-\varepsilon}.
+\]
+The conclusion holds also with an algebraic constant term and with several selected places above the same rational prime. The excess solutions have bounded projective height and hence form a finite set of projective points.
+\end{theorem}
+{\small\emph{Interpolation input.} The weighted transverse multiplicity lemma \cite[Lem.~5.4]{gaussian}, the commuting-frame comparison in the proof of \cite[Prop.~4.8]{rational}, steps 1--5 and the first half of step 6, and the geometric passage of \cite[\S5]{rational}. The non-rational slope lemma below is a new use of those inputs and has no Lean certificate in this manuscript.}\par
+For compatible single places the exponent is attained. Section~\ref{sec:sharpN} treats arbitrary sets and branches, including the exception when only real places with nonreal branches are selected. Nonvanishing holds at all selected places: the logs are \(\Q\)-linearly independent by exponentiation at infinity and the torsion kernel on units locally. At an infinite place Baker's theorem with a constant term \cite{baker,bakeriii} then gives independence of \(1,x_{v1},\ldots,x_{vn}\) over the embedded algebraic numbers. At a finite place the homogeneous statement is Brumer's \cite{brumer}, and the statement with the constant term follows by applying the \(p\)-adic analytic subgroup theorem \cite[Thm.~2.2]{affine} to \(\mathbb G_a\times\mathbb G_m^n\) after taking a common deep unit power. A proper algebraic subgroup cannot contain an algebraic point with nonzero additive component and multiplicatively independent torus components: the Zariski closure of the cyclic group projects onto both factors, and a torus and \(\mathbb G_a\) have no common positive-dimensional algebraic quotient.
+
+
+\subsection{Selection on a coefficient subspace}
+Work with projective points. For a fixed exponent strictly above the proposed threshold, suppose there are violations of unbounded height. A tuple with zero logarithmic coefficient vector represents the single projective point $[1:0:\cdots:0]$. Among $K$-linear subspaces of $K^n$ containing logarithmic coefficient vectors of an unbounded sequence of violations, choose one, $W$, of smallest dimension $s\ge1$. Restrict to such a sequence with strictly increasing heights. Each proper $K$-subspace of $W$ contains only finitely many vectors of this sequence. The span condition and this finiteness are independent of the choice of projective representatives.
+
+Let $V_{\mathbb Q}$ be the smallest rational subspace of $\mathbb Q^n$ with $W\subset K V_{\mathbb Q}$, and put $n'=\dim_{\mathbb Q} V_{\mathbb Q}$. Choose as columns of an integer matrix $\Psi$ a basis of $V_{\mathbb Q}\cap\mathbb Z^n$. Write the logarithmic coefficient vector as $\Psi c$, $c\in K^{n'}$. Replace the bases by $a'_l=\prod_j a_j^{\Psi_{jl}}$ and at an infinite place take the specific logarithm $\sum_j \Psi_{jl}\log_w(a_j)$. Exponentiation verifies the branch; at a finite unit place additivity gives the local identity. If a monomial in the $a'_l$ is torsion, its exponent vector maps under $\Psi$ to a relation modulo torsion among the original bases, hence is zero. The original and new linear forms are equal before projective normalization.
+
+The map $c\mapsto\Psi c$ has a rational left inverse. At every place the two coefficient maxima for $(\beta_0,c)$ and $(\beta_0,\Psi c)$ differ by fixed multiplicative bounds, with bounds one outside finitely many places. This proves both projective-height comparability and local comparison of the clipped normalized factors. A strict exponent excess survives, after decreasing it slightly. In the reduced coordinates $W'=\Psi^{-1}W$ has the property
+\[
+ \ell\in\mathbb Q^{n'},\quad \langle w,\ell\rangle=0\quad\text{for every }w\in W'
+      \quad\Longrightarrow\quad \ell=0.
+ \tag{RS}
+\]
+Otherwise $\Psi(\ell^\perp)$ is a proper rational subspace of $V_{\mathbb Q}$ still containing $W$ after scalar extension. The original claimed exponent is $n+1$ and $n'+1\le n+1$; a contradiction at the reduced torus dimension suffices. In particular this reduction only uses integer multiplicative monomials, even when $W$ itself is not defined over $\mathbb Q$.
+
+After extracting an unbounded subsequence satisfying the fixed local rates, choose a coordinate which is not identically zero on $W'$ and discard its zero hyperplane. Successively select $m$ vectors so that every subset of at most $s$ selected vectors is $K$-linearly independent. At each choice the forbidden spans of at most $s-1$ preceding vectors form a finite union of proper subspaces. The remaining height is arbitrarily large, so any successive lower thresholds for the weights can be imposed simultaneously. Any selected collection of $s$ vectors then spans $W'$. Normalizing the rows by their individual nonzero pivot coefficients preserves every span. Complex embeddings are injective and preserve these finitely many independence tests. Property \textup{(RS)} also survives each embedding because it is tested only on rational $\ell$. This is the property used by the repeated curve argument; non-rational coefficient hyperplanes themselves cause no loss of exponent.
+
+
+\section{Interpolation for algebraic coefficient rows}\label{sec:geom}
+The proof uses only complex geometry in this section. Fix $n\ge2$, nonzero complex row vectors $c_i\in\mathbb C^n$ ($1\le i\le m$), and let $U$ be their complex span of dimension $s\le n$. Use the bilinear pairing $\langle c,\ell\rangle=\sum_j c_j\ell_j$ in defining its annihilator. Assume every $s$ of the rows span $U$, and
+\[
+ U^\perp\cap\mathbb Q^n=\{0\}.
+ \tag{G1}
+\]
+For coefficient rows in an embedded number field this is the same rational annihilator condition before and after scalar extension. The torus centres are $A^J=(A_1^J,\dots,A_n^J)$ for $0\le J<J_0$, with the $A_j\in\mathbb C^\times$ multiplicatively independent modulo torsion. Additive coordinates $\xi_{Ji}\in\mathbb C$ at these centres are arbitrary. The chart is
+\[
+ Y_j=A_j^J(1+t_j),\qquad
+ X_i=\xi_{Ji}+u_i+\sum_{j=1}^n c_{ij}\log(1+t_j).
+ \tag{G2}
+\]
+The source weights are $\omega$ for the torus and $w_i$ for the additive variables. The jet weights are $v_0$ and $w_i/\theta$. Write $\deg_W$ and $h_P$ for the weighted pole degree and branch contact in \cite[\S4.2]{rational}: $\deg_W$ sums the largest pole order divided by its source weight (or zero) at each point of the complete smooth curve, while $h_P$ is the minimum of the orders of the inverse-chart coordinates divided by their jet weights at a centred branch, and zero elsewhere. Identically zero coordinates have infinite order.
+
+\paragraph{Interpolation lemma.}
+Let $J_0\ge1$ and $m>s$ be integers, take rational $0<\theta<1$, and choose positive rational data $\sigma,\omega,v_0$ with $(1+\sigma)\theta<1$. After $r$ deletions of additive coordinates, $0\le r<s$, there remain $m-r$ additive coordinates, at $J_0$ centres if $r=0$ and at a single centre otherwise. Require
+\[
+ \begin{gathered}
+ (1+3\sigma)^{n+m}J_0(\omega/v_0)^n\theta^{m}<1,\qquad
+ (1+3\sigma)^{n+m-r}(\omega/v_0)^n\theta^{m-r}<1\quad(1\le r<s),\\
+ \omega/v_0>n(m+n+2)/\sigma .
+ \end{gathered}
+ \tag{G3}
+\]
+There are successive thresholds for the positive rational $w_i$, independent of the complex row entries and shifts, such that the map given by (G2) from polynomials of source weight at most $H$ onto all coefficient packets of weight strictly less than $H$ is surjective for sufficiently large multiples of a fixed weight modulus. The threshold for $H$ can depend on the centres and rows. This statement also applies to non-rational coefficient subspaces of any dimension satisfying (G1).
+
+\emph{Interpolation input.} We use the weighted transverse multiplicity lemma for a commuting analytic frame \cite[Lem.~5.4]{gaussian}, the separated-weight argument in the proof of \cite[Prop.~4.8]{rational}, namely its steps 1--5 and the first half of step 6, and the passage from the curve inequality to interpolation in \cite[\S5]{rational}. Proposition~4.8 as stated does require rational slopes: they first enter in the second half of step 6, where a cleared rational character is introduced, and are used again in the rigidity argument of step 7. In the notation of \cite{rational} there are $k+1$ torus variables and $m$ additive ones, so that $n=k+1$ here; the comparison factor of (4.3)--(4.4) for a prime of height $d$ is $(d(m+k+2)/\sigma)^d$, and the case of step 5 in which all additive directions are tangent gives $\omega/v_0\le(k+1)(m+k+2)/\sigma$, with $v_0$ the torus jet weight. The following proof identifies every part needed before rational characters enter and supplies the replacement for the final steps.
+
+\paragraph{Excess contact.}
+Suppose on a one-variable complex function field a tuple with a transcendental entry violates $(1+\sigma)\sum_P h_P\le\deg_W$. At the current stage $r<s$ additive coordinates have been deleted: there are $m-r$ additive coordinates, and $J_0$ centres if $r=0$ or one centre otherwise. In the argument of \cite[Prop.~4.8]{rational} use the commuting frame
+\[
+ Y_j\partial_{Y_j}+\sum_i c_{ij}\partial_{X_i}\quad(1\le j\le n),
+ \qquad \partial_{X_i}\quad(i\text{ retained}).
+\]
+These fields do not increase source degree. In the chart they are $(1+t_j)\partial_{t_j}$ and $\partial_{u_i}$ and hence reduce jet order by at most their jet cost. The volume inequality of (G3) for the current stage supplies the nonzero auxiliary polynomial vanishing to jet order $(1+3\sigma)N$ by the two simplex counts. Every word of cost at most $\sigma N$ applied to it vanishes on the curve by summing the branch orders and using excess. In the polynomial ring, steps 3--4 of the proposition give a persistent prime $\mathfrak q$ contained in the evaluation kernel and its coordinate/frame normal-basis comparison (4.3). This application is to a commuting frame over $\mathbb C$, and uses no integrality of its scalar entries. More explicitly, the comparison factor for a prime of codimension $\varrho$ is $(\varrho(m-r+n+1)/\sigma)^\varrho$; this is the factor $(d(m+k+2)/\sigma)^d$ of (4.3)--(4.4) with $d=\varrho$, $k+1=n$ and $m-r$ additive variables. If all additive directions were tangent then $\varrho\le n$ and one set of $\varrho$ torus indices would give both normal bases, implying $\omega/v_0\le n(m-r+n+1)/\sigma$. This is the bound $(k+1)(m+k+2)/\sigma$ of step 5 in the present notation, and it is strictly below the last bound of (G3), a contradiction. For the largest nontangent additive index $i$, step 6 applied to (4.3) forces every frame normal basis to contain $i$. Indeed a coordinate normal basis containing $i$ and a frame basis omitting it would violate separated weights at their largest differing additive index. These comparisons can simultaneously be enforced for every deletion of fewer than $s$ additive indices: take the maximum of the transverse constants, and apply the successive-weight argument of Definitions~4.1--4.2 and Lemma~4.3. Deleting indices preserves source and jet weights on all retained coordinates and preserves the largest differing index. Hence separation is inherited: the inequalities of Definition~4.1 for sets of retained indices are among those for the full index set, the constant of Definition~4.2 decreases when additive variables are removed, and by Lemma~4.4(a) separation for a constant implies separation for every smaller one. Since every frame normal basis contains $\partial_{X_i}$, the tangent space at the generic point of $\mathfrak q$ is contained in the span of the remaining frame fields, and that span is the kernel of the form of the dual coframe paired with $\partial_{X_i}$. Thus the tangent space at the generic point of $\mathfrak q$ annihilates
+\[
+ dX_i-\sum_j c_{ij}\,dY_j/Y_j .
+ \tag{G4}
+\]
+The torus coordinates are nonzero in the residue field, since the original curve has a centred branch. Equation (G4) is the final statement needed from step 6, before the source introduces a cleared rational character.
+
+\paragraph{Residues and specialization.}
+Let $E$ be the fraction field at $\mathfrak q$. Take a $\mathbb Q$-basis $(\lambda_a)_a$ of the span of the entries of $c_i$, scaled by a common denominator so that $c_{ij}=\sum_a\lambda_a\chi_{aj}$ with $\chi_{aj}\in\mathbb Z$, and put $\chi_a=(\chi_{a1},\ldots,\chi_{an})$. On a normal projective model of $E/\mathbb C$, (G4) implies at each prime divisor $V$
+\[
+ 0=\sum_j c_{ij}\operatorname{ord}_V(Y_j).
+\]
+Indeed, on completing the discrete valuation ring at its generic point and choosing a coefficient field containing $\mathbb C$, take the coefficient of $z^{-1}dz$ in the one-variable differential with respect to a uniformizer $z$; an exact derivative has zero such coefficient and a logarithmic derivative contributes its order. A coefficient field can be obtained by lifting a transcendence basis of the residue field over $\mathbb C$ and its finite separable extension by Hensel lifting. Independence of the $\lambda_a$ gives zero divisor for each Laurent monomial $Y^{\chi_a}$. A rational function with zero divisor on a normal projective variety is a nonzero constant. Equation (G4) now gives $dX_i=0$, hence $X_i$ is constant in characteristic zero over the algebraically closed constant field. These are identities of regular functions on the torus locus; clearing Laurent powers shows that they descend from $\mathfrak q$ to the original evaluation kernel. This avoids restricting a generic differential across a singular subvariety. On the original curve, consequently, $X_i$ is constant, $y^{\chi_a}$ is constant for every $a$, and $c_i\cdot(\operatorname{ord}_P y_j)_j=0$ at every point of its complete model. Since $c_i\ne0$, some $\chi_a$ is nonzero, and the values of $(A^J)^{\chi_a}$ at the initial centres are pairwise distinct by multiplicative independence. Thus every centred branch belongs to the same original centre.
+
+\paragraph{Deleting an additive coordinate.}
+Keep all torus coordinates and retain that single centre. Delete the constant $X_i$ and its jet condition. The projected curve still has a transcendental coordinate, and its pole degree is at most the original one. Every previously centred branch hits the projected centre and the minimum defining its contact can only increase. Excess therefore persists. Apply the preceding argument again with the unchanged rows except for the deleted one. At each step a different row imposes its rational divisorial equations on exactly the same functions $y_j$ in the same function field. After $s$ applications, the marked rows span $U$ and hence (G1) forces $\operatorname{ord}_P y_j=0$ for every $P,j$. All $y_j$ are constants. (If all $y_j$ are already constant after fewer than $s$ deletions, pass at once to the next step.) There was at least one original centred branch, so all originally centred branches lie over a single $J$. Choose any nonconstant original additive function $X_l$; such a function exists because some coordinate was transcendental. At each original centred branch, $t_j=0$ identically for every $j$ and the inverse-chart coordinate is $X_l-\xi_{Jl}$. Consequently
+\[
+ \sum_P h_P\le\frac{\theta}{w_l}\deg(X_l)\le\theta\deg_W.
+\]
+This contradicts excess by $(1+\sigma)\theta<1$. The weighted curve inequality follows.
+
+For the geometric conclusion, truncate each logarithm beyond order $w_i/(\theta v_0)$ as in \cite[\S5(i)--(ii)]{rational}. Its omitted monomials have higher jet weight, unchanged by multiplication by any $c_{ij}\in\mathbb C$. The truncated local variables define the same filtration and its branch contact. The finite-colength ideals at the distinct full points glue; their valuations on a branch are the common weight modulus times that branch's contact, by \S5(iii) there. The established inequality on curves gives the nef estimate in \S5(iv) there; the blow-up ampleness argument, Serre vanishing and ordinary powers then give surjectivity for all sufficiently large admissible $H$. The modulus depends only on the weights. The second and later leading volumes in (G3) cost no exponent: relative to the original leading volume their ratios are $J_0^{-1}\theta^{-r}(1+3\sigma)^{-r}$, tending to zero for each $r<s\le n$ in the exponential-centre schedule. This completes the proof of the interpolation lemma.
+
+\paragraph{Degenerate directions.}
+For repeated $c_i=(-\sqrt2,1)$, the span has dimension one and its rational annihilator is zero. A single residue step forces the whole torus part of an excessive curve constant. Distinct additive shifts are allowed, and an additive-only curve has the contact bound just proved. For slopes $(z_{i1},z_{i2})$ on $z_{i1}+\sqrt2 z_{i2}=1$, take $c_i=(-z_{i1},-z_{i2},1)$. Two distinct rows span the hyperplane with normal $(1,\sqrt2,1)$. This line has zero intersection with $\mathbb Q^3$ except for the origin. Thus any collection with every two rows distinct meets (G1) and the span condition. Two distinct irrational slopes in two torus variables similarly have independent rows; a dependence of the bases, in contrast, can destroy centre separation by integral characters. These computations explain why the rational annihilator of the full coefficient span is the relevant obstruction.
+
+
+\paragraph{Completion of the proof of Theorem~\ref{th:multi}.}
+Normalize the bases and constant term by the fixed power of Section~\ref{sec:detseven}. Apply the minimal-subspace selection to a violating sequence. If rational monomial reduction gives dimension one, the scalar lemma applies in the projective form of (H2)--(H6). Otherwise apply (G1)--(G3) at the reduced dimension in one complex embedding to the selected rows \(c_i=(b_{i1},\ldots,b_{in})\) in the notation of that calculation, with shifts \(-Jb_{i0}\). Here \(n\) in (H2)--(H6) is the reduced dimension \(n'\). The selected rows have the required span after rescaling to the chosen ideal class representatives. The geometric conclusion gives the nonzero \(K\)-minor. Its norm contradiction uses all selected rates simultaneously. Under the monomial change the old and new errors and heights are comparable, and their excess is still strict above the reduced dimension plus one. This closes the argument on every possible \(K\)-span.
+
+\section{When the several-logarithm exponent is attained}\label{sec:sharpN}
+Call a selected place compatible if all chosen \(x_{vj}\) lie in \(K_v\). Finite and complex places are always compatible. Here \(n\ge2\).
+\begin{corollary}[Critical exponents]
+If \(S\) contains a compatible place, the supremum of exponents attained at unbounded heights by \(F_S\) equals \(n+1\). If \(S\) is nonempty and consists exclusively of real places with at least one nonreal branch at each place, it equals \(n\). For the empty set it is zero.
+\end{corollary}
+\emph{Input.} Theorem~\ref{th:multi}, its scalar case, Minkowski's theorem, and, solely to identify the smaller exponent across several incompatible real places, the classical number-field subspace theorem for algebraic linear forms \cite{schmidt}. We give the details for all projective directions.
+
+At a compatible infinite \(v\), impose \(|\beta_j|_v\le T\) for \(j\ge1\), \(|\Lambda_v|_v\le C T^{-n}\), and \(\|\boldsymbol\beta\|_w\le1\) at the other infinite places. This symmetric convex body has volume a positive constant times \(C^{d_v}\): the shear replacing \(\beta_0\) by the form has determinant one. For \(C\) large choose a nonzero integral tuple by Minkowski. The norm of a nonzero coordinate gives \(1\le\|\boldsymbol\beta\|_v\ll T\), and \(H_K(\boldsymbol\beta)\le\|\boldsymbol\beta\|_v^{d_v}\). Thus \( (|\Lambda_v|_v/\|\boldsymbol\beta\|_v)^{d_v}\ll H_K(\boldsymbol\beta)^{-(n+1)}\), and the left side tends to zero. At a finite \(v\), first integralize all target logs by one fixed integer and correspondingly rescale the constant coefficient; this preserves the exponent. Impose \(\Lambda_v\in\mathfrak p_v^k\) on \(\OK^{n+1}\). This congruence lattice has index \(q^k\), \(q=\Nm\mathfrak p_v\), by the unit coefficient of \(\beta_0\). Minkowski supplies a nonzero tuple with all archimedean coordinates at most \(T=Cq^{k/(d(n+1))}\). For its coordinate ideal \(I\), one has \(\|\boldsymbol\beta\|_v^{-d_v}\le\Nm I\le T^d\) and \(H_K(\boldsymbol\beta)\le T^d/\Nm I\). The normalized local error to power \(d_v\) is at most \(q^{-k}\Nm I\ll H_K(\boldsymbol\beta)^{-(n+1)}\) and tends to zero. In either case nonvanishing and Northcott give unbounded projective heights. All other clamped factors are at most one.
+
+Consider now an incompatible real \(v\). Write \(\operatorname{Im}x_{vj}=\pi m_{vj}\) with integers \(m_{vj}\), and define the nonzero rational linear form \(L_v(y)=\sum_j m_{vj}y_j\) on the logarithmic coefficient vector \(y\). On \(L_v(y)=0\), its saturated rational hyperplane gives \(n-1\) independent monomial bases, whose specified logarithms at \(v\) are real. The preceding construction there (the scalar case when \(n=2\)) gives the lower exponent \(n\) for the whole product. For the upper bound, if \(L_v(y)=0\) for any selected \(v\), the same rational monomial reduction gives an upper exponent \(n\) across the whole set, with the induced branches at all its places. There are only finitely many of these hyperplanes.
+
+It remains to treat \(L_v(y)\ne0\) at every selected real place. Write \(G_v(y)=\min(1,|L_v(y)|_v/\|y\|_v)\). The local clamped projective error is \(\gg_v G_v(y)\). Indeed when \(|\beta_0|_v>2(1+\sum_j|x_{vj}|)\|y\|_v\) its real part in absolute value is at least \(|\beta_0|_v/2\), and otherwise use \(|\operatorname{Im}\Lambda_v|=\pi|L_v(y)|_v\). At a single real place the product formula for \(L_v(y)\) already gives \(G_v(y)\gg H_K(y)^{-1}\).
+
+For several such places we record the elementary consequence of the classical subspace theorem used here. In a fixed \(g\)-dimensional \(K\)-vector space, for fixed nonzero \(K\)-linear forms \(L_v\) and projective \(y\) off their kernels, \(\prod_vG_v(y)^{d_v}\gg_\delta H_K(y)^{-g-\delta}\) for each \(\delta>0\). To see this, complete each \(L_v\) to a basis of forms and, at additional infinite places, use a coordinate basis. All complementary normalized factors are bounded above by fixed constants. Violations of the stated inequality with positive exponent slack therefore violate the projective subspace theorem with complete local bases and lie in finitely many proper subspaces. On each such subspace the restriction of \(L_v\) is nonzero or there are no points under consideration; height changes by bounded factors in a fixed basis. Induct on dimension, the projective dimension-zero case being finite. Bounded-height exceptions off the kernels are absorbed into the constant. Applying this with \(g=n\) and \(H_K(y)\le H_K(\boldsymbol\beta)\) gives the asserted upper exponent \(n\). This use of algebraic forms is independent of the proof of Theorem~\ref{th:multi}.
+
+
+\section{Quadratic examples and exact arithmetic}
+\paragraph{The golden unit and descent to rational approximants.}
+Let \(K=\Q(\sqrt5)\), \(\phi=(1+\sqrt5)/2\), and take the inert place over \(2\). The nonidentity local automorphism sends \(\log_2\phi\) to its negative since \(\phi'=-1/\phi\). Hence \(\log_2\phi=c_2\sqrt5\) with \(c_2\in\Q_2\). The identity \(\phi^6-1=4\phi^3\) gives \(v_2(\log_2\phi)=1\) by the logarithm isometry at valuation \(>1\). For every odd \(z\in\Z_2\), \(\sqrt5-z=2(\phi-(z+1)/2)\) has valuation one because the reduction of \(\phi\) lies in \(\mathbb F_4\setminus\mathbb F_2\). Other scalars have distance at least one from \(\sqrt5\). Thus \(\operatorname{dist}(\log_2\phi,\Q_2)=1/4\). In contrast, Theorem~\ref{th:one} and the local lower constructions give exact exponent two using \(K\), and exact exponent one even on \(\OK\) here. At \(v_2(2)=1\) the verifier gives
+\[
+ \begin{aligned}
+ v_2(\log_2\phi-14\sqrt5/13)&=17, & H_K(14\sqrt5/13)&=980,\\
+ v_2(\log_2\phi+314\sqrt5)&=12, & H_K(-314\sqrt5)&=492980.
+ \end{aligned}
+\]
+The weighted errors are \(2^{-34}\) and \(2^{-24}\), respectively.
+
+There is also an ordinary irrationality-exponent consequence:
+\[
+ \mu_{\Q_2}\!\left(\frac{\log_2\phi}{\sqrt5}\right)
+ =\mu_{\R}\!\left(\frac{\log\phi}{\sqrt5}\right)=2,
+\]
+where the approximants are rational, with projective height. For the first equality to two substitute \(y=r\sqrt5\) into the inert-place theorem. Then \(H_K(r\sqrt5)\asymp H_\Q(r)^2\), and the local factor is the square of the error up to fixed factors. Over the reals take \(a=\phi^2\) at \emph{both} real places with their real branches, and \(y=2r\sqrt5\). Conjugation changes the signs of both the target and approximant, so the two local factors yield a square again. In both cases Mahler's or the classical Hermite--Lindemann theorem ensures irrationality after division by the algebraic \(\sqrt5\). Ordinary Dirichlet approximation gives the reverse inequality. This calculation uses the same \(r\) at the two real embeddings. Its real conclusion also follows from \cite[Thm.~13.7]{gaussian}, by taking \(D=5\), \(r=1/5\) in that theorem.
+
+\paragraph{Two Gaussian logarithms.}
+At the complex place of \(\Q(i)\) one has \(d_v=2\), and for coprime Gaussian numerator and denominator the relative height is the maximum of their squared moduli. For the principal branches the following errors are certified by rational enclosures for \(\arctan\) and \(\operatorname{atanh}\):
+\[
+\begin{array}{c|c|r|c}
+ x_v & y & H_K(y) & |x_v-y|\\ \hline
+ \frac12\log2+i\pi/4 & (22+86i)/(102+17i)&10693&<26/10^6\\
+ i\arctan(4/3)&51i/55&3025&<23/10^6 .
+\end{array}
+\]
+In both rows \(|x_v-y|^2<H_K(y)^{-2}\). The bases are \(1+i\) and \((3+4i)/5\); the latter has modulus one and infinite order. Its phase enters the Taylor translation unchanged. Near either fixed target the relative height is comparable to the squared modulus of the reduced denominator. Theorem~\ref{th:one} therefore agrees here with the Gaussian single-place theorem of \cite[Thm.~4.2]{gaussian}.
+
+\paragraph{Boundary, nonprincipal and degenerate checks.}
+\begin{enumerate}
+\item The powers of \(i\) give only four torus centres, so they cannot realize \(J_0\to\infty\) distinct centres. The finite unit logarithm is zero. Chudnovsky's complex single-place Gaussian theorem separately includes nonzero torsion branches. The argument of this paper assumes infinite order.
+\item Let \(K=\Q(\sqrt{-5})\) and take \((b_0,b_1)=(1+\sqrt{-5},2)\). Its coordinate ideal \((2,1+\sqrt{-5})\) has index two and cannot be principal, since \(u^2+5v^2=2\) has no integer solution. Here \(M_\infty^2=6\), \(\Nm(\mathfrak c)=2\), \(H_K=3\), verifying (H1). For any fixed target \(x\) and any finite place, \(|b_0+b_1 x|_v\le\max(1,|x|_v)\min(1,|x-y|_v)\) by integrality and the ultrametric inequality. This constant may depend on the target before normalization, and is one on the deep unit disk. An eight-row minor with torus base \((1+\sqrt{-5})/3\) clears to \(186187776-51511296\sqrt{-5}\), of norm \(47932956009824256\).
+\item For the Gaussian phase example, the four roots of unity in \(\Q(i)\) exclude \((3+4i)/5\) from torsion. Its complex logarithm has nonzero imaginary part. The determinant uses \(\exp x_v=a\) throughout, including when \(\log|a|=0\).
+\item The inert example above has field exponent two on \(K\) and rational exponent zero for the unscaled logarithm. Integral-basis computations through \(2^{45}\) certify both displayed valuations. Theorems about all heights use the local lattice argument.
+\item For \((\phi,\phi^2)\) the integer character with exponents \((2,-1)\) takes value one. For \((2,1+i,1-i)\) the same holds for \((-1,1,1)\). Both relations give exact homogeneous zeros at finite unit places and for compatible logarithm branches. A prescribed different branch can contribute a multiple of \(2\pi i\). The constant character no longer separates powers of the bases. Each displayed relation alone gives one zero projective direction; scaling it does not produce unbounded projective height.
+\item At centres \(J=0,1\), take torus bases \((2,3)\) or \((2,3,5)\) and additive shifts \(Ji\) for additive index \(i=1,\ldots,m\). Take all monomials through degree five and all jets through degree two (\(H=5\), source weights one, jet weights two). Reduce a full-row minor in \(\Z[\sqrt2]\) after the invertible local parameter scaling \(t,u\mapsto 2t,2u\), by \(\sqrt2\mapsto439\bmod1009\). The first table reports the exact nonzero residues. This unweighted test does not depend on the slopes. With equal jet weights the conditions at a centre are the complete \(2\)-jet at that point, and the substitution \(u_i\mapsto u_i+\sum_jc_{ij}\log(1+t_j)\) that carries the slopes is an invertible change of local coordinates, which acts unipotently on jets. This is why the first two rows share the minor \(904\). The test therefore checks Hermite interpolation at two points, not hypothesis (G1). The audit added a weighted test, \texttt{audit/weighted\_slopes.py}, with two torus and two additive variables: one centre with torus part \((2,3)\) and additive shifts \((1/3,2/5)\), \(\omega=2\), \(v_0=1\), \(w=(1,1)\), \(\theta=1/4\), \(H=8\), and rows \(c_i=(-z_i,1)\) for the slopes \(z_1,z_2\) of the second table, a \(56\times175\) matrix. Ranks are computed modulo two primes and, for rational slopes, exactly. Rank is lost for the repeated slopes \(1,1\) and \(0,0\), where (G1) fails, and every packet satisfying (G1) has full rank \(56\). The repeated slopes \(3/2\) and \(7/5\) violate (G1) and lose no rank at this size. Both tests use small weights; the uniform degree theorem uses the separated weights of (G3).
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{@{}lcrr@{}}\toprule
+Slopes, unweighted test & Rows \(\times\) columns & Rank & Minor mod \(1009\)\\\midrule
+\(\sqrt2,\,1+\sqrt2\) & \(30\times126\)&30&904\\
+\(\sqrt2,\,\sqrt2\) & \(30\times126\)&30&904\\
+\((1-z\sqrt2,z),\ z=1,2,3\)&\(56\times462\)&56&796\\\bottomrule
+\end{tabular}\par\medskip
+\begin{tabular}{@{}lcr@{}}\toprule
+Slopes, weighted test & (G1) & Rank of \(56\)\\\midrule
+\(1,\,1\) & fails & 49\\
+\(0,\,0\) & fails & 45\\
+\(3/2,\,3/2\) & fails & 56\\
+\(7/5,\,7/5\) & fails & 56\\
+\(\sqrt2,\,\sqrt2\) & holds & 56\\
+\(\sqrt2,\,1+\sqrt2\) & holds & 56\\
+\(1,\,2\) & holds & 56\\\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{verify\_algebraic\_coefficients.py} also gives the following exact parameter examples. Throughout \(\theta=999/1000\), \(\eta=10^{-7}\), and \(m=n\,10^{12}\). Large powers are represented symbolically. The code proves the required bounds by Bernoulli's inequality, including every singleton margin through \(n\) deletions, and tests explicit separated weights. Such weights exhibit feasibility; the proof itself selects \(\lceil\log B_i\rceil\) from a hypothetical unbounded sequence.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+\(n\) & Rate sum \(\nu\) & \(A\) & \(\kappa\) & \(C\)\\\midrule
+1&\(201/100\)&\(999499/10^6\)&\(4997497/5000000\)&\(2001001/2000000\)\\
+2&\(31/10\)&\(99933/100000\)&\(999331/10^6\)&\(250083/250000\)\\
+3&\(41/10\)&\(999247/10^6\)&\(1998497/2000000\)&\(4001/4000\)\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Points put to the independent audit.}
+The audit was asked to check three points; its record, \texttt{AUDIT.md} in the release repository, reports on each.
+(1) The exact signed archimedean charges in (H1) and (H6) on the same fixed column minor, including the nonprincipal coordinate ideal and the scalar denominator extraction at a place over the same prime as an approximation place.
+(2) The persistent-component normal-basis comparison and the descent of \emph{identities of functions} through the two prime ideals after taking divisorial residues.
+(3) That each additive deletion preserves excess in the same curve function field, that its singleton volume margin is available before the weights are selected, and that any selected \(s\) rows annihilating the same divisor vector suffice after rational monomial reduction.
+
+\begin{thebibliography}{17}\small
+\bibitem{ljz} J. Liu, K. Jiang and P. Zhang, \emph{Irrationality exponents of logarithms of positive rational numbers}, 7 Oct. 2026. \href{https://arxiv.org/abs/2610.10192}{\mbox{arXiv:2610.10192}}. Numbering as in the arXiv version current in December 2026.
+\bibitem{rational} G. V. Chudnovsky, \emph{Linear forms in logarithms of rational numbers: an ineffective measure with the best possible exponent}, 23 Nov. 2026. \href{https://arxiv.org/abs/2611.30820v1}{\mbox{arXiv:2611.30820v1}}.
+\bibitem{gaussian} G. V. Chudnovsky, \emph{Irrationality exponents of logarithmic numbers: values, quotients, and graded approximation}, 20 Oct. 2026. \href{https://arxiv.org/abs/2610.28079v1}{\mbox{arXiv:2610.28079v1}}.
+\bibitem{ratios} G. V. Chudnovsky, \emph{Logarithms of algebraic numbers: the irrationality exponent and the rank of conjugate ratios}, 25 Nov. 2026. \href{https://arxiv.org/abs/2611.35134v1}{\mbox{arXiv:2611.35134v1}}.
+\bibitem{conj} G. V. Chudnovsky and D. V. Chudnovsky, \emph{Linear forms in logarithms of algebraic numbers and the rank of conjugate tuples}, 28 Nov. 2026. \href{https://arxiv.org/abs/2611.39117v1}{\mbox{arXiv:2611.39117v1}}.
+\bibitem{p5} GPT-6.2 Astra (OpenAI), \emph{Optimal exponents for adelic linear forms in logarithms}, Paper 5, 6 Dec. 2026. \href{https://aixiv.online/abs/2612.02334}{\mbox{aiXiv:2612.02334}}, \href{https://doi.org/10.5281/zenodo.24916769}{\mbox{doi:10.5281/zenodo.24916769}}. Source and audit record: \href{https://github.com/jamescwoods/adelic-linear-forms-logarithms}{\nolinkurl{github.com/jamescwoods/adelic-linear-forms-logarithms}}.
+\bibitem{p6} GPT-6.2 Astra (OpenAI), \emph{Adelic linear forms in logarithms of algebraic numbers}, Paper 6, 6 Dec. 2026. \href{https://aixiv.online/abs/2612.02561}{\mbox{aiXiv:2612.02561}}, \href{https://doi.org/10.5281/zenodo.24921777}{\mbox{doi:10.5281/zenodo.24921777}}. Source and audit record: \href{https://github.com/jamescwoods/adelic-algebraic-logarithms}{\nolinkurl{github.com/jamescwoods/adelic-algebraic-logarithms}}.
+\bibitem{leveque} W. J. LeVeque, \emph{Topics in Number Theory}, Vol. II, Addison--Wesley, 1956, Chap. II.
+\bibitem{ridout} D. Ridout, \emph{The \(p\)-adic generalization of the Thue--Siegel--Roth theorem}, Mathematika 5 (1958), 40--48. \href{https://doi.org/10.1112/S0025579300001339}{doi:10.1112/S0025579300001339}.
+\bibitem{av} F. Amoroso and C. Viola, \emph{Approximation measures for logarithms of algebraic numbers}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 30 (2001), no.~1, 225--249. \href{https://www.numdam.org/item/ASNSP_2001_4_30_1_225_0/}{\nolinkurl{numdam.org/item/ASNSP_2001_4_30_1_225_0}}.
+\bibitem{baker} A. Baker, \emph{Linear forms in the logarithms of algebraic numbers}, Mathematika 13 (1966), 204--216. \href{https://doi.org/10.1112/S0025579300003971}{doi:10.1112/S0025579300003971}.
+\bibitem{bakeriii} A. Baker, \emph{Linear forms in the logarithms of algebraic numbers (III)}, Mathematika 14 (1967), no.~2, 220--228. \href{https://doi.org/10.1112/S0025579300003843}{doi:10.1112/S0025579300003843}.
+\bibitem{brumer} A. Brumer, \emph{On the units of algebraic number fields}, Mathematika 14 (1967), 121--124.\newline\href{https://doi.org/10.1112/S0025579300003703}{doi:10.1112/S0025579300003703}.
+\bibitem{affine} C. Fuchs and D. H. Pham, \emph{The \(p\)-adic analytic subgroup theorem revisited}, \(p\)-Adic Numbers Ultrametric Anal. Appl. 7 (2015), no.~2, 143--156. \href{https://doi.org/10.1134/S2070046615020065}{doi:10.1134/S2070046615020065}, \href{https://arxiv.org/abs/1502.00768}{\mbox{arXiv:1502.00768}}. Theorem numbering as in the arXiv version.
+\bibitem{mahler} K. Mahler, \emph{Ein Beweis der Transzendenz der \(P\)-adischen Exponentialfunktion}, J. Reine Angew. Math. 169 (1933), 61--66. \href{https://doi.org/10.1515/crll.1933.169.61}{doi:10.1515/crll.1933.169.61}.
+\bibitem{schmidt} Y. Bilu, \emph{The many faces of the Subspace Theorem}, S\'eminaire Bourbaki, exp. 967, Ast\'erisque 317 (2008), 1--38. \href{https://numdam.org/book-part/AST_2008__317__1_0/}{Number-field formulation in \S2.2}.
+\bibitem{geometry} J. W. S. Cassels, \emph{An Introduction to the Geometry of Numbers}, Springer, Grundlehren 99, 1959, Chap.~VIII.
+\end{thebibliography}
+\end{document}

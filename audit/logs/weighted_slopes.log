@@ -1,0 +1,17 @@
+(U) the author's unweighted test: centres J = 0, 1 at (2^J, 3^J; J, 2J), all monomials of degree <= 5, all jets of order <= 2
+U1  slopes sqrt2, 1+sqrt2 (author, row 1)          rows  30, columns 126, rank mod 10007:  30, mod 99991:  30   FULL
+U2  slopes sqrt2, sqrt2 (author, row 2)            rows  30, columns 126, rank mod 10007:  30, mod 99991:  30   FULL
+U3  slopes 1, 1 (rational, repeated)               rows  30, columns 126, rank mod 10007:  30, mod 99991:  30, exact:  30   FULL
+U4  slopes 0, 0 (no torus-additive coupling)       rows  30, columns 126, rank mod 10007:  30, mod 99991:  30, exact:  30   FULL
+    => the rank is 30 whatever the slopes, also for a repeated rational slope, where hypothesis (G1) of the paper fails.
+
+(W) weighted test: one centre (2, 3; 1/3, 2/5), omega = 2, v0 = 1, w = (1, 1), theta = 1/4, H = 8; volume ratio (omega/v0)^2 theta^2 = 1/4
+W1  slopes 1, 1 (rational, repeated)               rows  56, columns 175, rank mod 10007:  49, mod 99991:  49, exact:  49   DEFICIENT by 7
+W2  slopes sqrt2, sqrt2 (irrational, repeated)     rows  56, columns 175, rank mod 10007:  56, mod 99991:  56   FULL
+W3  slopes sqrt2, 1+sqrt2 (irrational, distinct)   rows  56, columns 175, rank mod 10007:  56, mod 99991:  56   FULL
+W4  slopes 1, 2 (rational, distinct)               rows  56, columns 175, rank mod 10007:  56, mod 99991:  56, exact:  56   FULL
+W5  slopes 3/2, 3/2 (rational, repeated)           rows  56, columns 175, rank mod 10007:  56, mod 99991:  56, exact:  56   FULL
+W6  slopes 7/5, 7/5 (rational, repeated)           rows  56, columns 175, rank mod 10007:  56, mod 99991:  56, exact:  56   FULL
+W7  slopes 0, 0                                    rows  56, columns 175, rank mod 10007:  45, mod 99991:  45, exact:  45   DEFICIENT by 11
+    => repeated rational slope 1: defect at least 8 - 5 = 3 predicted by the count on the line in the leaf; irrational slopes: full rank.
+ALL CHECKS PASSED

@@ -1,0 +1,120 @@
+{
+  "title": "Adelic approximation of logarithms with coefficients in a number field",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Paper, LaTeX source, companion script and audit record for <em>Adelic approximation of logarithms with coefficients in a number field</em>.</p><p><strong>Results.</strong> K is a number field of degree d, with absolute values |·|_v extending the usual ones of Q and local degrees d_v. The relative projective height of a tuple β of elements of K is H_K(β) = ∏_v (max_j |β_j|_v)^(d_v), and H_K(y) = H_K(1, y). S is a finite set of places of K. At a finite place of S the bases are units and log_v is the Iwasawa logarithm; at an infinite place any fixed complex logarithm of the embedded base may be chosen, including a nonreal one at a real place. (1) One logarithm. For a in K, nonzero and not a root of unity, with chosen logarithms x_v, and for every ε &gt; 0, all y in K of sufficiently large height satisfy ∏_{v in S} min(1, |x_v − y|_v)^(d_v) &gt; H_K(y)^(−2−ε). The bound survives multiplication by ∏ max(1, |y|_v)^(−d_v) over the infinite places and the primes of any finite set D, so the exponent is 1 for y integral outside D. (2) Several logarithms. For n ≥ 2 and a_1, ..., a_n in K multiplicatively independent modulo roots of unity, put Λ_v(β) = β_0 + β_1 x_v1 + ... + β_n x_vn for β in K^(n+1). For every ε &gt; 0, all projective points β of sufficiently large height satisfy ∏_{v in S} min(1, |Λ_v(β)|_v / max_j |β_j|_v)^(d_v) &gt; H_K(β)^(−(n+1)−ε). (3) Sharpness. The exponent 2 is attained at one finite place, one complex place or one real place with a real logarithm, and it is 0 at a real place with a nonreal logarithm. The exponent n+1 is attained when S contains a place at which all chosen logarithms lie in K_v; it is n when S is nonempty and consists of real places with a nonreal logarithm at each. (4) Examples. At the inert place 2 of Q(√5) the logarithm of the golden ratio φ lies at distance 1/4 from Q_2, while approximation by elements of the field has exponent 2; the irrationality exponents of log_2(φ)/√5 in Q_2 and of log(φ)/√5 in R are both 2. All height thresholds are ineffective.</p><p><strong>Method.</strong> One algebraic integer, a cleared interpolation determinant with entries in K, is estimated at every place; the archimedean scaling costs are summed exactly by the heights of the coefficient tuples, and the product formula is applied. For one logarithm the interpolation input is Corollary 4 of Liu, Jiang and Zhang, arXiv:2610.10192. For several logarithms it is a new interpolation lemma for complex coefficient rows (Section 6 of the paper), in which divisorial residues replace the rational characters of Chudnovsky, arXiv:2611.30820v1 (Proposition 4.8 and Section 5), and which also uses the transverse multiplicity lemma of Chudnovsky, arXiv:2610.28079v1 (Lemma 5.4). These preprints are unrefereed and the audit did not re-prove them. The new lemma was re-derived by hand in the audit and has no formal certificate; nothing in this paper is formalized.</p><p><strong>Verification.</strong> <code>python3 verify_algebraic_coefficients.py</code> (it needs SymPy) checks three explicit parameter sets, the local values quoted in the paper, for example v_2(log_2 φ − 14√5/13) = 17, and several small matrices. These are finite checks and verify no theorem. AUDIT.md records the independent audit, its computations (programs and logs in audit/) and its limits; SHA256SUMS fixes every file.</p><p><strong>AI disclosure.</strong> GPT-6.2 Astra (OpenAI): the theorems, the proofs, the manuscript and the companion script. Claude Fable 5.2 (Anthropic; session configured as claude-fable-5-2): independent adversarial audit, independent computations, the corrections applied to the source after the audit (listed in AUDIT.md), and the repository documentation. Gemini 4 Neon (Google): research orchestration. Three of the cited preprints state that they were developed with Claude (Anthropic), and two of them name Claude Fable 5.2, the model that carried out the audit of this paper; one states that it was developed with OpenAI ChatGPT, and one that GPT-6 Astra supplied its detailed proof. The relay was operated by the person listed as contributor with the role project leader. No human mathematician has checked the proofs. The work has not been peer reviewed.</p><p><strong>Licence.</strong> CC BY 4.0 for the paper, its source and the documentation; MIT for the software and logs.</p>",
+  "creators": [
+    {
+      "name": "GPT-6.2 Astra (OpenAI)"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Claude Fable 5.2 (Anthropic)",
+      "type": "Other"
+    },
+    {
+      "name": "Gemini 4 Neon (Google)",
+      "type": "Other"
+    },
+    {
+      "name": "Woods, James C.",
+      "type": "ProjectLeader"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "publication_date": "2026-12-07",
+  "keywords": [
+    "linear forms in logarithms",
+    "logarithms of algebraic numbers",
+    "algebraic coefficients",
+    "p-adic logarithms",
+    "Diophantine approximation",
+    "adelic approximation",
+    "relative projective height",
+    "interpolation determinants",
+    "product formula",
+    "AI-generated mathematics"
+  ],
+  "notes": "Dual licence: CC BY 4.0 for text, manuscripts and documentation; MIT for software and logs. MSC 2020: 11J86 (primary); 11J61, 11J82, 11J13.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jamescwoods/adelic-algebraic-coefficients-logarithms",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2610.10192",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.30820",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2610.28079",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.35134",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.39117",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24916769",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24921777",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1112/S0025579300001339",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.numdam.org/item/ASNSP_2001_4_30_1_225_0/",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/S0025579300003971",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/S0025579300003843",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/S0025579300003703",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1134/S2070046615020065",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1515/crll.1933.169.61",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}

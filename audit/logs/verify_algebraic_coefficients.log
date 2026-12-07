@@ -1,0 +1,10 @@
+n=1, nu=201/100, theta=999/1000, A=999499/1000000, kappa=4997497/5000000, C=2001001/2000000, eta=1/10000000, m=1000000000000; gap=2789100701/1000000000000000; volume, singleton, height and collision pass.
+n=2, nu=31/10, theta=999/1000, A=99933/100000, kappa=999331/1000000, C=250083/250000, eta=1/10000000, m=2000000000000; gap=226902077/10000000000000; volume, singleton, height and collision pass.
+n=3, nu=41/10, theta=999/1000, A=999247/1000000, kappa=1998497/2000000, C=4001/4000, eta=1/10000000, m=3000000000000; gap=1229030873/100000000000000; volume, singleton, height and collision pass.
+Gaussian numerator (22, 86), denominator (102, 17); H_K=10693, ordinary error < 13/500000, squared error < H_K^(-2).
+Gaussian numerator (0, 51), denominator (55, 0); H_K=3025, ordinary error < 23/1000000, squared error < H_K^(-2).
+Inert Q_2(phi): v_2(log(phi)-14*sqrt(5)/13)=17, H_K=980; dist(log(phi),Q_2)=1/4. Integral witness -314*sqrt(5) has order 12 and H_K=492980.
+Nonprincipal gcd ideal index 2, H_K=3; 8x8 minor 947/81 - 262*sqrt(5)*I/81, integral Z=186187776 - 51511296*sqrt(5)*I, norm=47932956009824256.
+distinct: 30 x 126, rank 30, original minor 904 mod 1009 (sqrt(2) -> 439).
+coincident slopes: 30 x 126, rank 30, original minor 904 mod 1009 (sqrt(2) -> 439).
+K-hyperplane: 56 x 462, rank 56, original minor 796 mod 1009 (sqrt(2) -> 439).

@@ -1,0 +1,12 @@
+c = log_2(phi)/sqrt5 mod 2^16 = 20166  v_2(c) = 1
+coefficients of log_2 phi in (1, phi) mod 2^16: 45370 40332 (Paper 6 printed 45370, 40332)
+v_2(13 c - 14) = 17  so v_2(log_2 phi - 14 sqrt5/13) = 17 (paper: 17)
+v_2(c + 314)   = 12  so v_2(log_2 phi + 314 sqrt5)  = 12 (paper: 12)
+H_K(14 sqrt5/13) = 980, weighted error 2^-34 ;  exponent realised here: log(2^34)/log(980) = 3.422
+H_K(-314 sqrt5) = 492980, weighted error 2^-24 ; exponent realised here: 1.269
+Gaussian witnesses:
+  (22, 86)/(102, 17): H_K = 10693, |x - y|^2 in [6.716e-10, 6.716e-10] < H^-2 = 8.746e-09, |x - y| < 13/500000
+  (0, 51)/(55, 0): H_K = 3025, |x - y|^2 in [5.058e-10, 5.058e-10] < H^-2 = 1.093e-07, |x - y| < 23/1000000
+norm of 186187776 - 51511296 sqrt(-5) = 47932956009824256 (paper: 47932956009824256)
+coordinate ideal (2, 1 + sqrt(-5)): index 2 and not principal, so H_K(1 + sqrt(-5) : 2) = 6/2 = 3 (paper: 3)
+ALL CHECKS PASSED
